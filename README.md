@@ -2,105 +2,158 @@
 
 ## Project Overview
 
-CompAInion — Game Substrate is a research and development project exploring the possibility of creating a persistent, adaptable AI ecosystem capable of interacting with games across different platforms and environments.
+**CompAInion** is an exploratory research and development project investigating a persistent AI companionship and interaction layer for video games.
 
-The long-term objective is to move beyond conventional game assistants and develop an AI system that can understand, participate in, and potentially share experiences within game worlds.
+Its purpose is not merely to automate gameplay or answer questions about games. The broader objective is to help players rediscover, extend, and share meaningful experiences in the worlds they play—whether they are entering a world for the first time or returning to one they already know.
 
-The system is envisioned to support two complementary forms of interaction:
+The project is **replay-first, but not replay-only**. It aims to support first-time journeys as well as renewed experiences in familiar worlds.
 
-- **AI Companion / Co-player:** An AI that can actively participate in gameplay, cooperate with a human player, make decisions, and interact with the game environment.
-- **AI Advisor / Guide:** An AI that understands the current game context and provides relevant guidance, walkthrough assistance, strategic recommendations, and problem-solving support.
+Two complementary forms of player interaction are central to the concept:
 
-These capabilities are not mutually exclusive. The broader vision is to develop a system that can support both, with the nature of its involvement determined by the game and the player's preferences.
+- **AI Companion / Co-player:** A persistent AI presence that can accompany the player, collaborate in gameplay, participate in decisions, and potentially interact directly with a game's environment.
+- **AI Advisor / Guide:** A context-aware system that can provide walkthrough assistance, strategic recommendations, explanations, and adaptive hints while respecting the player's preferred level of assistance and desire to discover things independently.
+
+These are complementary capabilities, not competing product directions. The intended experience may combine them, with the player's preferences and the capabilities of each game determining how CompAInion participates.
+
+## Experiential Philosophy
+
+The central design problem is not simply how to make an AI play a game. It is how AI can make existing game worlds feel meaningful, engaging, and discoverable over time.
+
+The design discussions have established several guiding ideas:
+
+- **Replay-first rediscovery:** Help familiar worlds retain their capacity for curiosity, wonder, and meaningful discovery.
+- **Persistent companionship:** Develop continuity in the relationship between player and companion rather than treating every interaction as an isolated support request.
+- **Player sovereignty:** The player remains the authority over their experience. Assistance, participation, and orchestration should respect player choice and configured boundaries.
+- **Mystery-preserving guidance:** Help should be contextual and adaptive. It should be possible to guide a player without unnecessarily revealing discoveries or solving the experience for them.
+- **Experiential continuity:** Preserve relevant histories, relationships, and developments within a world, with the longer-term possibility of continuity between different worlds.
+- **Bounded experiential surprise:** The system may create or surface unexpected experiences, but within player-defined and calibrated boundaries that protect trust, coherence, and agency.
+
+These are design intentions established through conceptual discussions. They are not claims that the corresponding systems have already been implemented.
+
+## The Portal and Companion Experience
+
+The project envisions a central **portal** through which players can access their games and CompAInion experiences.
+
+The portal is intended to provide a consistent point of interaction with the broader system, including the player's companion and the experiences associated with different game worlds.
+
+The companion is envisioned as a persistent, configurable AI presence. Its identity, interaction style, and degree of participation should be shaped by the player rather than imposed by the system.
+
+The portal, persistent companion, and associated continuity mechanisms remain conceptual design targets. Their detailed architecture and implementation will be determined through research and experimentation.
+
+## Game Integration and the Game Substrate
+
+CompAInion is not intended to be limited to one game, engine, platform, or integration technique.
+
+Different games expose different opportunities and restrictions. Integration may therefore range across several levels:
+
+- **External guidance and companion interaction:** Context supplied by the player or other external sources, without modifying the game.
+- **Overlay-based interaction:** An external interface that can provide assistance or companion interaction alongside gameplay.
+- **Telemetry and state observation:** Reading available game, system, or network information to establish context.
+- **Game-specific adapters and mods:** Integrations that expose more detailed game state or enable controlled interaction.
+- **Deeper runtime integration:** More extensive participation where a game's architecture, tooling, and technical constraints make it feasible.
+
+The **Game Substrate** is the longer-term effort to establish reusable foundations for supporting these different game environments. Individual games may require distinct adapters, but the broader intelligence, companion, memory, and orchestration capabilities should not need to be reinvented independently for every title.
+
+This is an architectural direction under investigation, not an existing unified runtime.
 
 ## Project Origins and Early Exploration
 
-Some of the earliest experimentation surrounding this concept involved **AzerothCore**, providing an initial opportunity to explore how AI-driven capabilities might interact with an existing game server environment.
+Some of the earliest exploration surrounding this concept involved **AzerothCore**. That work provided an initial opportunity to consider how AI-driven capabilities might interact with an existing game server environment.
 
-This work represents an early exploration of the broader concept rather than a finalized architectural direction. The project is not intended to be limited to AzerothCore, World of Warcraft, or any single game ecosystem.
+AzerothCore was an early exploration, not a finalized architectural direction. The project is not limited to AzerothCore, World of Warcraft, or any single game ecosystem.
 
-As the concept has developed, the priority has shifted toward finding an implementation path that can eventually support interaction across different games and platforms.
+As the concept developed, the discussions expanded beyond direct game interaction to include persistent companionship, adaptive guidance, continuity, mystery preservation, and experiences that could span multiple game worlds.
 
-## Initial Implementation Direction: PlayStation 3
+## Initial Practical Direction: PlayStation 3
 
-The current direction is to prioritize the PlayStation 3 as the first experimental platform.
+The **PlayStation 3** was selected as an initial experimental platform because it offers a concrete environment for investigating game interaction, system behavior, networking, and the practical limits of AI participation.
 
-There are several reasons for this choice:
+The PS3 is an initial development and experimentation target, not a limitation on the project's eventual scope.
 
-- It provides a concrete environment in which to investigate game interaction and AI participation.
-- Existing console hardware offers an opportunity to experiment with game behavior, networking, and system integration.
-- Working with actual games provides a practical way to validate concepts that would otherwise remain theoretical.
-- It creates a manageable starting point for investigating how an AI might perceive and interact with a game environment.
+### Initial Game Target: Diablo III
 
-The PS3 is an initial development target, not a limitation on the eventual scope of the project.
+**Diablo III** was selected as the preferred first game for PS3-focused experimentation.
 
-### First Target: Diablo III
+The choice is both practical and personal: the development process should produce something genuinely interesting to use, not merely demonstrate technical feasibility.
 
-**Diablo III** is the current preferred first game for experimentation.
+Potential investigation areas include:
 
-The choice is partly technical, but also personal: it is a game that would make the development process genuinely enjoyable. The project should produce something interesting to use and experience, not simply demonstrate technical feasibility.
-
-Diablo III offers an opportunity to explore possible AI participation in areas such as:
-
-- Understanding the player's current situation and surroundings.
+- Understanding the player's situation and surroundings.
 - Recognizing enemies, encounters, and environmental events.
-- Providing contextual combat and equipment advice.
-- Helping with character development, skills, and builds.
-- Identifying objectives and assisting with progression.
-- Exploring the possibility of an AI companion that can participate alongside the player.
+- Providing contextual combat, equipment, skill, and build guidance.
+- Supporting objectives and progression.
+- Investigating whether an AI companion could participate alongside the player.
 
-These are prospective areas of investigation, not claims of existing functionality.
+These are prospective investigation areas, not existing capabilities.
 
-The initial work will focus on understanding what is technically possible with the PS3 version of the game, what information can be observed or extracted, and what mechanisms could eventually allow an external AI system to interact with gameplay.
+### Other Experimental Directions
 
-## Long-Term Vision
+The conversations have also explored console-to-console interaction, multiplayer behavior, and the possibility of investigating the infrastructure behind experiences such as **Demon's Souls** online play.
 
-The ultimate goal is not to create a collection of unrelated game-specific AI assistants.
+These investigations are distinct from the initial Diablo III target. They are exploratory technical directions and should not be interpreted as evidence that a replacement server, multiplayer service, or CompAInion integration has been completed.
 
-It is to investigate whether a common intelligence and interaction layer can be developed to support multiple games and environments.
+## Candidate Games and Research Environments
 
-In that model:
+The project may eventually benefit from a broad range of games, selected for different experimental purposes rather than treated as interchangeable integration targets.
 
-- Individual games provide their own environments, rules, and interaction mechanisms.
-- Game-specific integrations translate those environments into information an AI system can understand and act upon.
-- CompAInion provides the intelligence, memory, reasoning, and interaction capabilities.
-- The broader Game Substrate provides a common foundation for extending those capabilities across different games.
+Potential evaluation dimensions include:
 
-This is an exploratory conceptual direction. Its architecture and implementation boundaries will evolve as research and experiments produce verifiable results.
+- Modding and extension capabilities.
+- Availability of game-state telemetry or APIs.
+- Feasibility of overlays and external assistance.
+- Opportunities for companion interaction or co-play.
+- Persistence, exploration, mystery, and narrative continuity.
+- Suitability for replay, rediscovery, and adaptive guidance.
+- Multiplayer architecture and the risks or restrictions associated with modifying it.
 
-## Development Philosophy
+The conversations have identified games and franchises—including Bethesda RPGs, No Man's Sky, Final Fantasy, and Myst/Uru—as potentially valuable research subjects for different reasons. Their inclusion in discussions does not mean they have been selected as implementation targets or successfully integrated.
+
+## Development Philosophy and Evidence
 
 The project will distinguish clearly between:
 
 - **Concepts:** Ideas and capabilities being explored.
+- **Design decisions:** Directions explicitly selected during project discussions.
 - **Research:** Technical questions and investigations.
 - **Experiments:** Practical attempts to validate an approach.
 - **Findings:** Results supported by testing or other evidence.
 - **Implemented capabilities:** Functionality that has actually been developed and demonstrated.
 
-Ideas should not be presented as completed functionality, and experimental results should not be treated as proof of a broader capability without sufficient validation.
+Ideas must not be presented as completed functionality. A successful experiment in one game or environment must not be treated as proof that the same capability will work across other games.
 
-Development should proceed incrementally, using real games and measurable experiments to guide architectural decisions.
+Development should proceed incrementally. Practical results, documented constraints, and evidence should guide architectural decisions.
 
 ## Current Status
 
-The project is in its early research and experimentation phase.
+CompAInion is in its conceptual design, research, and early experimentation phase.
 
 | Area | Status |
 |---|---|
-| Overall concept | Established |
-| AzerothCore exploration | Early experimentation |
-| PS3 as initial platform | Current direction |
-| Diablo III as first target | Selected initial target |
-| AI companion gameplay | Future capability |
-| Context-aware game assistance | Future capability |
-| Cross-game intelligence layer | Long-term objective |
-| Unified Game Substrate | Conceptual direction |
+| Overall project concept | Established |
+| Companion / co-player and advisor / guide directions | Established design objectives |
+| Replay-first experiential philosophy | Established design direction |
+| Player sovereignty and bounded surprise | Established design principles |
+| Portal and persistent companion | Conceptual design |
+| Cross-world continuity and orchestration | Long-term conceptual direction |
+| AzerothCore | Early exploration |
+| PlayStation 3 as initial experimental platform | Selected direction |
+| Diablo III as initial PS3 game target | Selected target |
+| Other games and franchises | Candidate research environments |
+| Deep game-specific integrations | To be investigated and validated |
+| Unified cross-game Game Substrate | Long-term architectural objective |
 
-No complete cross-game AI platform or autonomous gameplay system is currently claimed to exist.
+No complete cross-game AI platform, persistent companion runtime, autonomous gameplay system, or universal game integration layer is currently claimed to exist.
+
+## Project Records and Traceability
+
+The `extracted_chats/` directory preserves exported project conversations in their original Markdown and raw JSON formats.
+
+These records are source material for reconstructing project history, understanding why decisions were made, and distinguishing user-approved directions from suggestions, hypotheses, and untested proposals.
+
+Project documentation should be evaluated against those source records and updated as the project evolves.
 
 ## Guiding Objective
 
-Build an AI that can do more than talk about games.
+Build an AI system that can do more than talk about games.
 
-Build one that can understand the experience, participate in it, learn from it, and share it with the player.
+Build one that can understand the experience, accompany the player, help preserve discovery, participate where appropriate, and support meaningful continuity across the worlds people love.
